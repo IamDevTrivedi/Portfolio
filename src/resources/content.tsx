@@ -79,7 +79,7 @@ const home: Home = {
   image: "/images/og/home-og-01.png",
   label: "Home",
   title: `${person.name}'s Portfolio`,
-  description: `${person.name} - ${person.role} and B.Tech ICT student building reliable APIs, data pipelines, and LLM systems. Former Goldman Sachs intern.`,
+  description: `${person.name} - ${person.role} and former Engineer Analyst Intern at Goldman Sachs building reliable APIs, data pipelines, and LLM systems.`,
   headline: <>Reliable APIs, Pipelines & LLM Systems</>,
   featured: {
     display: true,
@@ -96,13 +96,13 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm {person.firstName}, a final-year B.Tech ICT student at{" "}
-      <Text as="span" className="font-xl" weight="strong">
-        Dhirubhai Ambani University
-      </Text>{" "}
-      and a former Engineer Analyst Intern at{" "}
+      I'm {person.firstName}, a backend engineer and former Engineer Analyst Intern at{" "}
       <Text as="span" className="font-xl" weight="strong">
         Goldman Sachs
+      </Text>
+      , currently finishing my B.Tech in ICT at{" "}
+      <Text as="span" className="font-xl" weight="strong">
+        Dhirubhai Ambani University
       </Text>
       . After hours, I build my own projects.
     </>
@@ -137,7 +137,7 @@ const about: About = {
   image: "/images/og/about-og-01.png",
   label: "About",
   title: `About - ${person.name}`,
-  description: `${person.name} is a ${person.role.toLowerCase()} and B.Tech ICT student at Dhirubhai Ambani University, former Goldman Sachs intern, and competitive programmer.`,
+  description: `${person.name} is a ${person.role.toLowerCase()} and former Engineer Analyst Intern at Goldman Sachs completing his B.Tech ICT at Dhirubhai Ambani University.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -155,11 +155,11 @@ const about: About = {
     description: (
       <>
         <Text as="p">
-          I'm a final-year B.Tech ICT student at Dhirubhai Ambani University and a backend
-          software engineer with a passion for turning complex problems into simple, reliable
-          systems. My work spans REST APIs, background jobs, data models and the pipelines that
-          deploy them. I spent summer 2026 as an Engineer Analyst Intern at Goldman Sachs in
-          Bengaluru, working on backend Python pipelines for LLM-assisted reporting.
+          I'm a backend software engineer with a passion for turning complex problems into simple,
+          reliable systems across REST APIs, background jobs, data models, and deployment
+          pipelines. I spent summer 2026 as an Engineer Analyst Intern at Goldman Sachs in
+          Bengaluru working on backend Python pipelines for LLM-assisted reporting, alongside
+          completing my final year in B.Tech ICT at Dhirubhai Ambani University.
         </Text>
         <Text as="p">
           Both projects on this site, Trimium and Talkasauras Bot, are solo-built and live.
