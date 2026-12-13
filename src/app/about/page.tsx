@@ -237,22 +237,28 @@ export default function About() {
                         {experience.timeframe}
                       </Text>
                     </Row>
-                    <Text textVariant="body-default-s" onBackground="brand-weak" marginBottom="m">
+                    <Text
+                      textVariant="body-default-s"
+                      onBackground="brand-weak"
+                      marginBottom={experience.achievements.length > 0 ? "m" : undefined}
+                    >
                       {experience.role}
                     </Text>
-                    <Column as="ul" gap="16" className="list-disc" paddingLeft="40px" marginY="1em">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="li"
-                            textVariant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        ),
-                      )}
-                    </Column>
+                    {experience.achievements.length > 0 && (
+                      <Column as="ul" gap="16" className="list-disc" paddingLeft="40px" marginY="1em">
+                        {experience.achievements.map(
+                          (achievement: React.ReactNode, index: number) => (
+                            <Text
+                              as="li"
+                              textVariant="body-default-m"
+                              key={`${experience.company}-${index}`}
+                            >
+                              {achievement}
+                            </Text>
+                          ),
+                        )}
+                      </Column>
+                    )}
                     {experience.images && experience.images.length > 0 && (
                       <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
                         {experience.images.map((image, index) => (
