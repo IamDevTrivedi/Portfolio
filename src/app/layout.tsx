@@ -4,6 +4,7 @@ import "@/resources/custom.css";
 
 import classNames from "classnames";
 import type { Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import { BackToTop, Footer, Header, Providers, RouteGuard } from "@/components";
 import { ServerRendered } from "@/components/ServerRendered";
@@ -184,6 +185,7 @@ export default async function RootLayout({
           </Flex>
           <Footer />
           {(features.backToTop ?? true) && <BackToTop />}
+          <Analytics />
         </Column>
       </Providers>
     </Flex>
