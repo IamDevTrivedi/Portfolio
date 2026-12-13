@@ -79,7 +79,7 @@ const home: Home = {
   image: "/images/og/home-og-01.png",
   label: "Home",
   title: `${person.name}'s Portfolio`,
-  description: `${person.name} - ${person.role} and former Engineer Analyst Intern at Goldman Sachs building reliable APIs, data pipelines, and LLM systems.`,
+  description: `${person.name} - ${person.role} and SDE Trainee at Zanskar Securities (Nubra), formerly at Goldman Sachs, building reliable APIs, pipelines, and LLM systems.`,
   headline: <>Reliable APIs, Pipelines & LLM Systems</>,
   featured: {
     display: true,
@@ -96,7 +96,11 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm {person.firstName}, a backend engineer and former Engineer Analyst Intern at{" "}
+      I'm {person.firstName}, an SDE Trainee at{" "}
+      <Text as="span" className="font-xl" weight="strong">
+        Zanskar Securities (Nubra)
+      </Text>{" "}
+      and a former Engineer Analyst Intern at{" "}
       <Text as="span" className="font-xl" weight="strong">
         Goldman Sachs
       </Text>
@@ -137,7 +141,7 @@ const about: About = {
   image: "/images/og/about-og-01.png",
   label: "About",
   title: `About - ${person.name}`,
-  description: `${person.name} is a ${person.role.toLowerCase()} and former Engineer Analyst Intern at Goldman Sachs completing his B.Tech ICT at Dhirubhai Ambani University.`,
+  description: `${person.name} is a ${person.role.toLowerCase()}, SDE Trainee at Zanskar Securities (Nubra), and former Goldman Sachs intern completing his B.Tech ICT at Dhirubhai Ambani University.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -157,9 +161,11 @@ const about: About = {
         <Text as="p">
           I'm a backend software engineer with a passion for turning complex problems into simple,
           reliable systems across REST APIs, background jobs, data models, and deployment
-          pipelines. I spent summer 2026 as an Engineer Analyst Intern at Goldman Sachs in
-          Bengaluru working on backend Python pipelines for LLM-assisted reporting, alongside
-          completing my final year in B.Tech ICT at Dhirubhai Ambani University.
+          pipelines. I currently work as a Software Development Engineer (SDE) Trainee at Zanskar
+          Securities (Nubra) on fintech backend services and APIs, and spent summer 2026 as an
+          Engineer Analyst Intern at Goldman Sachs in Bengaluru building backend Python pipelines
+          for LLM-assisted reporting, alongside finishing my final year in B.Tech ICT at
+          Dhirubhai Ambani University.
         </Text>
         <Text as="p">
           Both projects on this site, Trimium and Talkasauras Bot, are solo-built and live.
@@ -185,6 +191,13 @@ const about: About = {
     display: true, // set to false to hide this section
     title: "Experience",
     experiences: [
+      {
+        company: "Zanskar Securities (Nubra)",
+        timeframe: "Jan 2027 - Present",
+        role: "Software Development Engineer (SDE) Trainee",
+        achievements: [],
+        images: [],
+      },
       {
         company: "Goldman Sachs",
         timeframe: "May 2026 - Jul 2026",
