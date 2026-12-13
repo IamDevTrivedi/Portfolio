@@ -15,6 +15,8 @@
     "@once-ui-system/core": "^3.5.0",
     "@once-ui-system/fx": "^3.5.0",
     "@upstash/redis": "^1.39.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "classnames": "^2.5.1",
     "cookie": "^1.0.2",
     "gray-matter": "^4.0.3",

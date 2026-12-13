@@ -28,6 +28,8 @@ import {
 } from "@/resources";
 import { buildSearchIndex } from "@/utils/searchIndex";
 import { Column, Flex, Meta, ThemeInit } from "@once-ui-system/core";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 // Theme attributes of every aesthetic (with styleOverrides applied), so the
 // init script can restore a visitor's pick before the first paint.
@@ -184,6 +186,8 @@ export default async function RootLayout({
           </Flex>
           <Footer />
           {(features.backToTop ?? true) && <BackToTop />}
+          <Analytics />
+          <SpeedInsights />
         </Column>
       </Providers>
     </Flex>
