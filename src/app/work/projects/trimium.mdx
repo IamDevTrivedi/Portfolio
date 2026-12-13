@@ -1,0 +1,61 @@
+---
+title: "Trimium"
+publishedAt: "2026-11-03"
+summary: "A URL-shortening and link-management platform with team workspaces, QR codes, link-in-bio pages and per-link click analytics. Solo-built and live at trimium.vercel.app."
+image: "/images/og/trimium-og-01.png"
+tag: "Backend Systems"
+keywords:
+  - "URL shortener"
+  - "link management"
+  - "TypeScript"
+  - "Express"
+  - "Next.js"
+  - "MongoDB"
+  - "Redis"
+  - "BullMQ"
+  - "Docker"
+images:
+  - "/images/projects/trimium/trimium-01.png"
+  - "/images/projects/trimium/trimium-02.png"
+  - "/images/projects/trimium/trimium-03.png"
+  - "/images/projects/trimium/trimium-04.png"
+team:
+  - name: Dev Trivedi
+    role: Backend Software Engineer
+    avatar: "/images/avatar.jpg"
+    linkedIn: https://linkedin.com/in/contact-devtrivedi
+link: "https://trimium.vercel.app"
+---
+
+## Overview
+
+Trimium is a URL-shortening and link-management platform. Short links come with optional passwords, transfer caps and start and end windows, and each one has its own QR code and click analytics. LinkHub pages gather links in one place, and teams share links through role-based workspaces. I designed, built and deployed it on my own as a Bun monorepo: a Next.js client on Vercel and an Express API backed by MongoDB and Redis, shipped as a Docker image to an ARM VPS. It is live at [trimium.vercel.app](https://trimium.vercel.app).
+
+## Key Features
+
+- **Rate limiting without lockouts**: Kept shared-IP users online when the rate limit is hit instead of hard-blocking them: an atomic Redis sliding-window limiter escalates to HMAC-signed proof-of-work challenges, solved invisibly by an Axios interceptor.
+- **Session revocation**: Revoked stolen sessions instantly, per device or account-wide, by adding per-user and per-device token versions to JWT auth and a signed logout link in every login-alert email, with no token blacklist.
+- **Account security**: Hashed passwords with Argon2id, locked an account for 15 minutes after 5 failed logins with a warning email from the third attempt, and put 8-character one-time passcodes for sign-up and password reset behind Cloudflare Turnstile.
+- **Click analytics**: Modeled analytics as in-place counter updates (uniques, device, browser, geography, referrer, time-of-day) so dashboards never scan raw click events; workspace KPIs come from MongoDB aggregation pipelines.
+- **Link controls**: Let owners set a password, a transfer cap, a start and end window with a countdown, tags and a custom short code on any link.
+- **QR codes and LinkHub**: Generated QR codes with custom colours, a logo and a size, exported as PNG, SVG, JPEG or WEBP, published link-in-bio pages in 5 themes and imported up to 500 links at once from a CSV file.
+- **Team workspaces**: Shared links through workspaces with admin, member and viewer roles, and removed a workspace with everything in it inside one MongoDB transaction.
+
+## Technologies Used
+
+- **TypeScript and Bun**: One language and one runtime across the client, the API and the tooling, managed as a Bun workspace monorepo.
+- **Next.js 16 and React 19**: The client, styled with Tailwind CSS and shadcn/ui and deployed on Vercel, with an Axios interceptor that answers rate-limit challenges.
+- **Express 5**: 47 REST endpoints across auth, workspace, URL, LinkHub and user modules, with Swagger docs, Zod validation and Pino logging.
+- **MongoDB and Mongoose**: The document store for users, links, workspaces and analytics, with aggregation pipelines for workspace KPIs.
+- **Redis and BullMQ**: Sliding-window rate limiting in Lua, login throttling, location lookups cached for a day, and queues for email (3 attempts with exponential backoff) and activity tracking.
+- **Docker and GitHub Actions**: A multi-stage image for linux/arm64 pushed to GHCR, deployed by a pipeline that health-checks each release and rolls back on its own.
+
+## Challenges and Learnings
+
+The hardest problem was abuse control that does not punish honest users. Dorms, offices and mobile carriers put many people behind one IP, so a plain request cap locks out everyone on that network. I moved the limiter into a Lua script so the sliding window stays atomic under concurrency, and when a client crosses its limit the API answers 429 with an HMAC-signed challenge instead of a block. The client then finds a nonce whose SHA-256 hash carries a set number of leading zeros and retries, so the extra work is invisible to the user and grows with how strict the route's limit is. I also chose to fail open when Redis is down, trading a window without rate limiting for never taking the whole API offline on a cache outage.
+
+The second lesson was that deploying by hand does not scale. The pipeline tags the new image as current, starts it with Docker Compose and probes the health endpoint up to 10 times, 5 seconds apart. The first 200 promotes it to live; if all 10 fail, it re-tags the previous live image and restarts. A bad build now costs one restart instead of an outage.
+
+## Outcome
+
+Trimium is live at trimium.vercel.app with 47 REST endpoints behind 22 rate-limiter policies, analytics that stay cheap as clicks grow and a release process that reverts itself. Building every layer myself, from the data models to the deploy script, taught me where reliability comes from: a request path that degrades instead of failing, and a pipeline that can undo its own mistake.

@@ -1,0 +1,44 @@
+{
+  "name": "@once-ui-system/magic-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
+    "start": "bun --bun next start",
+    "typecheck": "bun --bun tsc --noEmit"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "^3.1.0",
+    "@next/mdx": "^16.5.0",
+    "@once-ui-system/core": "^3.5.0",
+    "@once-ui-system/fx": "^3.5.0",
+    "@upstash/redis": "^1.39.0",
+    "classnames": "^2.5.1",
+    "cookie": "^1.0.2",
+    "gray-matter": "^4.0.3",
+    "katex": "^0.16.47",
+    "next": "^16.5.0",
+    "next-mdx-remote": "^6.0.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.3",
+    "react-icons": "^5.5.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "sass": "^1.86.3",
+    "transliteration": "^2.3.5"
+  },
+  "devDependencies": {
+    "@types/cookie": "^0.6.0",
+    "@types/node": "^20.17.30",
+    "@types/react": "^19.2.4",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.8.3",
+    "tzdata": "^1.0.44"
+  },
+  "engines": {
+    "bun": ">=1.4.5"
+  }
+}

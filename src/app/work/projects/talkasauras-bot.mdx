@@ -1,0 +1,59 @@
+---
+title: "Talkasauras Bot"
+publishedAt: "2026-08-20"
+summary: "A privacy-first Telegram AI companion with chat, image understanding, natural-language reminders and a daily message. Solo-built and live as @talkasauras_bot."
+image: "/images/og/talkasauras-bot-og-01.png"
+tag: "AI & Backend"
+keywords:
+  - "Telegram AI bot"
+  - "Ollama"
+  - "TypeScript"
+  - "Bun"
+  - "PostgreSQL"
+  - "Prisma"
+  - "Redis"
+  - "BullMQ"
+  - "AES-256-GCM"
+images:
+  - "/images/projects/talkasauras-bot/talkasauras-bot-01.png"
+  - "/images/projects/talkasauras-bot/talkasauras-bot-02.png"
+  - "/images/projects/talkasauras-bot/talkasauras-bot-03.png"
+  - "/images/projects/talkasauras-bot/talkasauras-bot-04.png"
+team:
+  - name: Dev Trivedi
+    role: Backend Software Engineer
+    avatar: "/images/avatar.jpg"
+    linkedIn: https://linkedin.com/in/contact-devtrivedi
+link: "https://t.me/talkasauras_bot"
+---
+
+## Overview
+
+Talkasauras Bot is an AI companion on Telegram. It chats in a persona that holds across sessions, answers questions about photos, sets reminders from plain-language dates and sends one short message each morning to subscribers. No Telegram ID or conversation is stored in plaintext: users are keyed by a hash and everything they write is encrypted at rest. I designed, built and deployed it on my own as one Bun and TypeScript process that talks to Ollama, PostgreSQL and Redis, and it is live as [@talkasauras_bot](https://t.me/talkasauras_bot).
+
+## Key Features
+
+- **Privacy at rest**: Stored no plaintext identifiers or conversations: users are keyed by an HMAC of their Telegram ID and messages, custom instructions and reminders are encrypted with AES-256-GCM.
+- **One LLM call a day**: Held daily messages to one LLM call a day for the whole user base: a cron job generates a single message and a second queue fans it out to every subscriber, each with an unsubscribe button.
+- **Natural-language reminders**: Parsed dates such as "tomorrow at 3pm" or "in 2 hours" with chrono-node, stored the note encrypted and delivered it on time through a delayed queue job.
+- **Chat with memory**: Kept the persona, the user's name, a choice of 4 writing styles and custom instructions in the system prompt, and answered photos through a vision model.
+- **Temporary mode**: Kept messages sent in temporary mode on a separate thread and deleted all of them with a single command.
+- **Two bots in one process**: Ran 14 user commands and 8 admin commands from a single process, with an admin bot for broadcasts, analytics, feedback review and service status.
+
+## Technologies Used
+
+- **TypeScript and Bun**: One process for both bots, the queues and the health endpoint, with environment variables checked by Zod at start-up and structured logs through Pino.
+- **Telegraf**: The Telegram framework behind the user bot and the admin bot, including the inline keyboard on the daily message.
+- **Ollama**: Chat, photo and daily-message requests each go through a single `ollama.chat` call to the configured model.
+- **PostgreSQL and Prisma**: Users, messages and reminders in a Prisma 7 schema with 13 migrations.
+- **Redis and BullMQ**: Five queues for last activity, reminders, broadcasts and the daily message, each with its own retry count.
+- **Node.js crypto**: HMAC-SHA256 for user keys and AES-256-GCM with a random 12-byte IV for every encrypted field.
+- **Docker and GitHub Actions**: A single-stage image on Bun's Alpine base that runs as a non-root user, built for amd64 and arm64.
+
+## Challenges and Learnings
+
+The first design question was what the database should be able to reveal. Every Telegram message arrives with a numeric ID, so storing it plainly would turn the user table into a list of real people. I derive each user's primary key from an HMAC of that ID under one secret, keep an encrypted copy of the ID under a second secret so the bot can still write to them, and encrypt messages, instructions and reminders with AES-256-GCM and a fresh IV per field. The trade-off is real: an encrypted field cannot be filtered on, so flags such as subscribed and last active stay in the clear and only content is encrypted.
+
+## Outcome
+
+Talkasauras Bot is live as @talkasauras_bot with 22 commands across two bots, and it is the project I point to when asked how I handle other people's data: a schema that stores nothing readable, queues that retry the work that can fail and a daily-message path that costs one model call a day. Building the admin side as well, from broadcasts to feedback review, also taught me what it takes to operate a product after it ships.
